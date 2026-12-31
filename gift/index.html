@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>جواب لمي</title><meta name="robots" content="noindex">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Aref+Ruqaa:wght@400;700&family=Young+Serif&family=Caveat:wght@700&display=swap">
+<link rel="stylesheet" href="../letter/engine.css">
+<style>
+body.night{background:#1c2a48;color:#f7ecd8}
+.night .mute{background:rgba(28,42,72,.7)}
+.full{position:relative;min-height:100svh;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:24px;overflow:hidden}
+#sky{position:absolute;inset:0;width:100%;height:100%}
+.full>*:not(#sky):not(#field){position:relative;z-index:2}
+#lock h1{font-size:34px}
+#left{font-size:36px;font-weight:700;color:#e9c46a;direction:ltr;unicode-bidi:bidi-override;line-height:1.3}
+#q{font-size:28px;font-weight:700;margin-top:18px}
+#dots{display:flex;gap:12px;direction:ltr;margin:14px 0 20px}
+#dots span{width:46px;height:54px;border:2px solid #e9c46a;border-radius:8px;font-size:28px;line-height:50px}
+#dots.no{animation:no .4s}@keyframes no{25%{transform:translateX(-9px)}75%{transform:translateX(9px)}}
+#keys{display:grid;grid-template-columns:repeat(3,74px);gap:11px;direction:ltr}
+#keys button{height:58px;border:0;border-radius:10px;font-size:27px;color:#2b211c;background:linear-gradient(150deg,#fffdf6,#fdf6e8 55%,#f3e8d3);box-shadow:0 8px 18px rgba(0,0,0,.3)}
+#keys button:active{transform:translateY(2px)}
+#err{min-height:34px;margin-top:10px;color:#f3cfc4}
+#pics{display:block;padding:60px 0 24px;min-height:100svh}
+#pics h1{font-size:36px;margin-bottom:22px}
+.pr{position:relative;padding:12px 12px 10px;background:var(--paper),#fffaf0;background-blend-mode:multiply;box-shadow:0 14px 30px rgba(70,40,15,.28),0 3px 6px rgba(70,40,15,.2);font-size:24px;line-height:1.7}
+.pr img{display:block;width:100%;object-fit:cover}
+.two{position:relative;width:min(92vw,760px);margin:0 auto}
+.p1{width:min(82vw,430px);transform:rotate(-3deg)}.p1 img{aspect-ratio:4/3;object-position:38% 50%}
+.p2{width:min(60vw,290px);transform:rotate(4deg);margin:-14px 0 0 auto;margin-inline-start:0;z-index:2}.p2 img{aspect-ratio:9/10;object-position:50% 20%}
+.two .st{position:absolute;width:92px;z-index:3}
+@media(min-width:760px){.two{display:flex;align-items:center;justify-content:center;gap:34px;flex-direction:row-reverse}.p2{margin:0}}
+#pics .b{margin-top:30px}
+#gar{justify-content:flex-start;padding-top:62px;cursor:pointer;touch-action:manipulation}
+#gar h1{font-size:40px}#gar .big{font-size:28px;font-weight:700;color:#e9c46a;margin-top:18px;line-height:1.5}
+#field{position:absolute;inset:0;z-index:1}
+.fl{position:absolute;transform-origin:50% 100%;animation:grow 1.1s cubic-bezier(.2,.9,.3,1.1);pointer-events:none}
+.fl svg{position:absolute;left:50%;bottom:0;transform:translateX(-50%);overflow:visible}.fl img{position:absolute;left:50%;top:0;transform:translate(-50%,-30%)}
+@keyframes grow{from{transform:scale(.05) rotate(-14deg)}}
+.hill{position:absolute;left:0;right:0;bottom:0;height:17svh;width:100%}
+</style>
+</head>
+<body class="ar night">
+<div id="app">
+<section class="full" id="lock"><canvas id="sky"></canvas>
+<h1>كل سنة وانتي طيبة يا مي</h1><div id="lbl">فاضل على ٢٠٢٧</div><div id="left"></div>
+<div id="q">بقينا مع بعض إمتى؟</div><div>اكتبي اليوم والشهر</div>
+<div id="dots"><span></span><span></span><span></span><span></span></div><div id="keys"></div><div id="err" role="status"></div></section>
+</div>
+<script src="../letter/art.js"></script><script src="../letter/stickers.js"></script><script src="../letter/engine.js"></script>
+<script>
+{
+const AR = '٠١٢٣٤٥٦٧٨٩', ar = n => String(n).replace(/\d/g, d => AR[d]), two = n => ar(String(n).padStart(2, '0')), app = $('#app'), END = Date.UTC(2026, 11, 31, 22);
+const G = { c: 'blank', f: 'ruq', k: 'blue', w: 'midnight', r: 'bow', rc: 'red', tp: 'none', to: 'مي', fr: 'عمر',
+  t: 'يا مي،\nأنا بحبك من وأنا في ابتدائي، ومن ٩ فبراير ٢٠١٨ وإحنا مع بعض. كل سنة بقول مش هحبك أكتر من كده، وبطلع غلطان.\nالسنة دي لبستي روب التخرج، وأنا فخور بيكي وبشغفك بشغلك، وبقلبك مع أهلك، وبالناس اللي بتحبك في كل مكان.\n٢٠٢٧ سنتنا. خطوبتنا ١٤ نوفمبر إن شاء الله، وبعدها بورسعيد وإسطنبول والمالديف والدنيا كلها.\nولو جعنا في السكة، البطاطس بالبهارات عليا.\nبحبك، عمر',
+  s: [['graduation-cap', .93, .02, .25, .22], ['french-fries', .17, 1.22, .22, -.12]], ws: [['graduation-cap', .2, .8 * 1.32, .33, -.2], ['bouquet', .81, .16 * 1.32, .32, .22]] };
+function sky(c) { const w = c.width = innerWidth * 1.5, h = c.height = innerHeight * 1.5, x = c.getContext('2d'), r = rng(5); const g = x.createLinearGradient(0, 0, 0, h); g.addColorStop(0, '#111b33'); g.addColorStop(1, '#2a3a5e'); x.fillStyle = g; x.fillRect(0, 0, w, h); for (let i = 0; i < 190; i++) { x.fillStyle = `rgba(${r() < .4 ? '233,196,106' : '247,236,216'},${.12 + r() * .5})`; x.beginPath(); x.arc(r() * w, r() * h, .5 + r() * 1.5, 0, 7); x.fill(); } }
+sky($('#sky')); app.append(muteButton('كتم الصوت'));
+const tick = () => { const l = $('#left'); if (!l) return; const s = Math.ceil((END - Date.now()) / 1000); if (s <= 0) { l.hidden = true; $('#lbl').textContent = '٢٠٢٧ وصلت'; } else l.textContent = `${two(Math.floor(s / 3600))} : ${two(Math.floor(s / 60) % 60)} : ${two(s % 60)}`; }; tick(); setInterval(tick, 500);
+let typed = ''; const dots = $('#dots'), show = () => [...dots.children].forEach((d, i) => d.textContent = typed[i] ? ar(typed[i]) : '');
+function key(k) { if (typed.length > 3 && k !== '<') return; if (k === '<') typed = typed.slice(0, -1); else typed += k; SFX.pop(); show(); $('#err').textContent = ''; if (typed.length === 4) setTimeout(() => { if (typed === '0902') gift(); else { dots.classList.remove('no'); void dots.offsetWidth; dots.classList.add('no'); $('#err').textContent = 'لأ، افتكري كويس. كنا في فبراير.'; typed = ''; setTimeout(show, 420); } }, 260); }
+['1', '2', '3', '4', '5', '6', '7', '8', '9', '', '0', '<'].forEach(k => { const b = el(k ? 'button' : 'span', '', k === '<' ? '⌫' : ar(k)); if (k) { b.setAttribute('aria-label', k === '<' ? 'مسح' : ar(k)); b.onclick = () => key(k); } $('#keys').append(b); });
+addEventListener('keydown', e => { if (!$('#lock')) return; if (/^\d$/.test(e.key)) key(e.key); if (e.key === 'Backspace') key('<'); });
+const load = s => new Promise((r, j) => { const i = new Image(); i.onload = () => r(i); i.onerror = j; i.src = s; }), car = load('car.jpg');
+async function front() { await fontsReady; const i = await car, [c, x] = cv(660, 880); x.fillStyle = '#fdf6e8'; x.fillRect(0, 0, 660, 880); const w = 604, h = 560, s = h / i.height; x.save(); x.beginPath(); x.rect(28, 28, w, h); x.clip(); x.drawImage(i, 28 + w / 2 - i.width * s * .40, 28, i.width * s, h); x.restore(); x.textAlign = 'center'; x.direction = 'rtl'; x.fillStyle = '#b3261e'; x.font = "700 66px 'Aref Ruqaa'"; x.fillText('٢٠٢٦ كانت بيكي', 330, 716); x.fillStyle = '#2b211c'; x.font = "400 46px 'Aref Ruqaa'"; x.fillText('افتحيه يا مي', 330, 800); return c; }
+async function gift() { document.body.classList.remove('night'); scrollTo(0, 0); receive(app, G, { lang: 'ar', art: await front(), title: 'ليكي جواب يا مي', done: a => { const b = el('button', 'b', 'لسه فيه حاجة في العلبة'); b.onclick = pics; a.append(b); } }); }
+async function pics() { SFX.page(); scrollTo(0, 0); await Promise.all(['sparkles', 'red-heart'].map(stk)); app.innerHTML = `<section class="full" id="pics"><h1>إحنا في ٢٠٢٦</h1><div class="two"><div class="pr p1 rise"><img src="car.jpg" alt="عمر ومي بيضحكوا في سيلفي في العربية">أنا وانتي، ٢٠٢٦</div><div class="pr p2 rise"><img src="grad.jpg" alt="مي بروب وكاب التخرج بتضحك">يوم تخرجك</div><img class="st" style="left:-2%;bottom:34%;transform:rotate(-10deg)" src="${die('sparkles')}" alt=""><img class="st" style="left:6%;bottom:-4%;transform:rotate(12deg)" src="${die('red-heart')}" alt=""></div><button class="b">افتحي ٢٠٢٧</button></section>`; app.append(muteButton('كتم الصوت')); $('#pics .b').onclick = garden; }
+async function garden() { const K = ['tulip', 'sunflower', 'hibiscus', 'cherry-blossom', 'rose', 'blossom']; await Promise.all(K.map(stk)); document.body.classList.add('night'); scrollTo(0, 0); SFX.reveal(); app.innerHTML = '<section class="full" id="gar"><canvas id="sky"></canvas><h1>جنينة ٢٠٢٧</h1><div>دوسي في أي حتة وازرعي وردة</div><div class="big">كل وردة هنا يوم هنعيشه سوا</div><div style="font-size:25px">بحبك يا مي</div><div id="field"><svg class="hill" viewBox="0 0 400 100" preserveAspectRatio="none" aria-hidden="true"><path d="M0 38C90 6 160 52 250 28 310 12 350 22 400 12V100H0Z" fill="#3f5a46"/></svg></div></section>'; sky($('#sky')); app.append(muteButton('كتم الصوت')); const s = $('#gar'), F = $('#field'); let n = 0; const plant = (px, py) => { const H = F.clientHeight, y = Math.max(H * .44, Math.min(H * .93, py)), z = 62 + y / H * 46 + Math.random() * 14, st = Math.max(46, H * .98 - y), d = el('div', 'fl'), id = K[n++ % K.length], bend = (Math.random() - .5) * 26; d.style.cssText = `left:${px - z / 2}px;top:${y}px;width:${z}px;height:${st}px;z-index:${y | 0}`; d.innerHTML = (id === 'tulip' || id === 'sunflower' || id === 'rose' ? '' : `<svg width="6" height="${st}" viewBox="0 0 6 ${st}" aria-hidden="true"><path d="M3 ${z * .3}q${bend} ${st / 2} 0 ${st}" fill="none" stroke="#6f8f70" stroke-width="5" stroke-linecap="round"/></svg>`) + `<img src="${die(id)}" alt="" width="${z}" style="transform:translate(-50%,-30%) rotate(${(Math.random() - .5) * 22}deg)">`; F.append(d); }; for (let i = 0; i < 9; i++) setTimeout(() => plant((i * 37 % 100 + 4) / 104 * innerWidth, innerHeight * (.74 + (i * 29 % 19) / 100)), 250 + i * 160); s.addEventListener('pointerdown', e => { if (e.target.closest('button')) return; const q = s.getBoundingClientRect(); plant(e.clientX - q.left, e.clientY - q.top); SFX.pop(); }); }
+if (location.hash === '#look') gift();
+}
+</script>
+</body>
+</html>
