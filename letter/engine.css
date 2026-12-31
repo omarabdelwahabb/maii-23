@@ -18,7 +18,7 @@ button,input,textarea{font:inherit;color:inherit}button{cursor:pointer}
 .rv h1{font-size:clamp(28px,6vw,40px);padding:0 24px}
 .gift{flex:none;position:relative;width:min(122vw,calc((100svh - 215px)*.78),560px);aspect-ratio:780/1000}
 .gift canvas{width:100%;height:100%;display:block;touch-action:none;cursor:pointer}
-.cap{min-height:1.6em}.ar .cap{font-size:25px}.ar .lk{font-size:22px}.rise .dk{opacity:0;transition:opacity .4s .5s}.rise.open .dk{opacity:1}
+.cap{min-height:1.6em}.ar .cap{font-size:25px}.ar .lk{font-size:22px}.ar .b{padding-top:7px}.rise .dk{opacity:0;transition:opacity .4s .5s}.rise.open .dk{opacity:1}
 #scr{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:40}
 .stagec{--w:min(82vw,calc((100svh - 250px)*.75),420px);position:relative;width:var(--w);margin:26px auto 22px;perspective:1700px}
 .pg{position:relative;width:var(--w);min-height:calc(var(--w)*1.3333);background:var(--paper),linear-gradient(90deg,#e6d8bf,#fbf4e5 7%,#fffdf6 50%,#f6ecd9);background-blend-mode:multiply;box-shadow:0 1px 0 #fff inset,0 14px 30px rgba(70,40,15,.26),0 3px 6px rgba(70,40,15,.2);border-radius:3px}
