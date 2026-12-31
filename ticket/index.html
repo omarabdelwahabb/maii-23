@@ -8,7 +8,8 @@
 <style>
 @font-face{font-family:Plex;font-weight:500;src:url(pa5.woff2);unicode-range:U+0600-06FF,U+0750-077F,U+FB50-FDFF,U+FE70-FEFF}
 @font-face{font-family:Plex;font-weight:700;src:url(pa7.woff2);unicode-range:U+0600-06FF,U+0750-077F,U+FB50-FDFF,U+FE70-FEFF}
-@font-face{font-family:Ruqaa;font-weight:700;src:url(ra.woff2);unicode-range:U+0600-06FF,U+0750-077F,U+FB50-FDFF,U+FE70-FEFF}
+@font-face{font-family:Ruqaa;src:url(ra4.woff2);unicode-range:U+0600-06FF,U+0750-077F,U+FB50-FDFF,U+FE70-FEFF}
+@font-face{font-family:Ruqaa;src:url(rl4.woff2);unicode-range:U+0000-024F,U+2000-206F}
 @font-face{font-family:Cond;font-weight:500;src:url(bc5.woff2)}
 @font-face{font-family:Cond;font-weight:700;src:url(bc7.woff2)}
 @font-face{font-family:Bar;font-weight:500;src:url(b5.woff2)}
@@ -56,7 +57,7 @@ button{cursor:pointer}
 .lit{position:absolute;inset:0;pointer-events:none;z-index:3;background:linear-gradient(105deg,rgba(255,255,255,.20),rgba(255,255,255,0) 26%,rgba(20,25,30,.07) 52%,rgba(255,255,255,.12) 74%,rgba(20,25,30,.13)),radial-gradient(38em 20em at var(--lx,70%) var(--ly,0%),rgba(255,255,255,.28),transparent 65%)}
 .day .lit{background:linear-gradient(105deg,rgba(255,214,170,.12),rgba(255,255,255,0) 26%,rgba(60,20,10,.07) 52%,rgba(255,225,190,.14) 74%,rgba(60,20,10,.13)),radial-gradient(38em 20em at var(--lx,70%) var(--ly,0%),rgba(255,226,190,.30),transparent 65%)}
 #main{width:32em;height:19.6em}
-#stub{width:11.700em;height:19.6em;margin-inline-start:-.3em;cursor:grab;touch-action:none;transform-origin:0 100%}
+#hold{touch-action:none;cursor:grab}#stub{width:11.700em;height:19.6em;margin-inline-start:-.3em;transform-origin:0 100%}
 #stub .sh,#main .sh{width:100%;height:100%}
 #flip,#stub,#main{will-change:transform}
 #flip{position:relative;width:100%;height:100%;transform-style:preserve-3d;transition:transform 1.25s cubic-bezier(.55,.05,.3,1)}
@@ -88,8 +89,9 @@ button{cursor:pointer}
 .torn .fib{opacity:1}.torn #main .seam{opacity:0}
 .note{padding:1.5em 1.9em;height:100%;display:flex;flex-direction:column;text-align:start}
 .note .w{color:var(--or);font-weight:700;font-size:1.300em}
-.note .m{flex:1;margin-top:.35em;font:400 2.300em/1.45 Hand,Ruqaa,serif;color:#1c2f55;white-space:pre-wrap;overflow-wrap:anywhere;overflow:hidden;transform:rotate(-.7deg);filter:url(#ink)}
-.note .n{font:400 1.900em/1.4 Hand,Ruqaa,serif;color:#1c2f55;text-align:right;transform:rotate(-2deg);filter:url(#ink)}
+.note .m{flex:1;margin-top:.35em;font:400 2.300em/1.45 Ruqaa,serif;color:#1c2f55;white-space:pre-wrap;text-wrap:balance;word-spacing:.06em;overflow-wrap:anywhere;overflow:hidden;transform:rotate(-.7deg);filter:url(#ink)}
+.note .n{font:400 1.900em/1.4 Hand,Ruqaa,serif;color:#1c2f55;text-align:left;transform:rotate(-2deg);filter:url(#ink)}
+.hrt{display:inline-block;width:.92em;height:.86em;margin-inline-start:.28em;vertical-align:-.14em;transform:rotate(-9deg);overflow:visible}
 .tall #tk{flex-direction:column}
 .tall #main{width:27em;height:22.500em}
 .tall #stub{width:27em;height:10.500em;margin:-.3em 0 0;transform-origin:0 0}
@@ -105,8 +107,6 @@ button{cursor:pointer}
 .tall .sbody{display:flex;gap:1.4em;align-items:center;padding:.5em 1.5em}
 .tall .sbody .row{flex:0 0 7.500em;gap:.3em}
 .tall #bar{margin:0;flex:1;height:5.600em}
-.tap [data-k]{cursor:text;border-radius:.15em}
-.tap [data-k]:hover{background:rgba(255,180,90,.28)}
 .slot{position:absolute;z-index:9;top:-5px;left:-22px;right:-22px;height:10px;border-radius:6px;background:linear-gradient(#05090c,#1a262d);box-shadow:0 1px 0 rgba(255,255,255,.14),0 6px 12px rgba(0,0,0,.6);opacity:0;transition:opacity .35s}
 #hold.print .slot{opacity:1}
 
@@ -118,19 +118,7 @@ button{cursor:pointer}
 #mute{position:absolute;z-index:20;top:14px;left:14px;width:46px;height:46px;border:0;border-radius:50%;background:rgba(8,16,22,.5);padding:11px}
 #mute svg{display:block}
 #mute[aria-pressed=true] .on{display:none}#mute[aria-pressed=false] .off{display:none}
-.panel{position:relative;z-index:6;width:min(880px,calc(100% - 28px));margin:18px auto 0;padding:22px;border-radius:16px;background:rgba(9,21,28,.9);border:1px solid rgba(255,255,255,.12)}
-.panel h1,.panel h2{margin:0 0 14px;font-size:23px;line-height:1.35;font-weight:700}
-.g{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
-.panel label{display:block;font-size:15px}
-.panel input,.panel textarea{display:block;width:100%;margin-top:5px;padding:11px 13px;min-height:48px;border:1px solid rgba(255,255,255,.24);border-radius:9px;background:#08131a;font-size:17px;line-height:1.5}
-.panel textarea{min-height:112px;resize:vertical}
-.full{grid-column:1/-1}
-.panel details{margin-top:18px;border-top:1px solid rgba(255,255,255,.14);padding-top:6px}
-.panel summary{padding:11px 0;cursor:pointer;font-weight:700;font-size:16px}
-.panel p{margin:12px 0 0;font-size:15px}
-.rowb{display:flex;flex-wrap:wrap;gap:10px;margin-top:16px}
-.out{direction:ltr;text-align:left;font-size:14px!important}
-@media(max-width:620px){.g{grid-template-columns:minmax(0,1fr)}.panel{padding:18px 16px}#top{height:104px}.b{flex:1 1 auto}}
+@media(max-width:620px){#top{height:104px}.b{flex:1 1 auto}}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 </style>
 </head>
@@ -165,48 +153,17 @@ button{cursor:pointer}
   </div></div></div>
   <div id="hint" role="status"></div>
   <div id="acts"></div>
-  <section class="panel" id="edit" hidden>
-    <h1>Get someone a one-way ticket to 2027</h1>
-    <div class="g" id="f1"></div>
-    <details><summary>Edit the rest of the ticket</summary><div class="g" id="f2"></div></details>
-    <div class="rowb"><button class="b" id="print">Print the ticket</button><button class="b q" id="reset">Reset the text</button></div>
-  </section>
-  <section class="panel" id="share" hidden>
-    <h2>Send the ticket</h2>
-    <div class="g"><label class="full" id="lkL">Link<input id="lk" class="out" readonly></label><label class="full">Ready message<textarea id="ms" readonly></textarea></label></div>
-    <div class="rowb"><button class="b" id="cpm">Copy message</button><button class="b q" id="cpl">Copy link</button></div><p id="cpd" role="status"></p>
-  </section>
-  <section class="panel" id="code" hidden>
-    <h2>Open your ticket</h2><label>Paste the whole message here<textarea id="cin"></textarea></label>
-    <div class="rowb"><button class="b" id="cgo">Open</button><button class="b q" id="cno">Back</button></div><p id="cer" role="status"></p>
-  </section>
 </div>
-<script src="pako.min.js"></script>
 <script>
 {
 const $ = s => document.querySelector(s), $$ = s => [...document.querySelectorAll(s)];
 const calm = matchMedia('(prefers-reduced-motion:reduce)').matches;
 const ar = n => String(n), two = n => ar(String(n).padStart(2, '0'));
 
-/* Fields. Keys are saved in links: never rename or reuse one. */
-const F = [
-  ['to', 'Their name', 'You', 1], ['from', 'Your name', 'Me', 1], ['stay', 'What stays in 2026?', 'missing you on calls', 1, 'full'], ['msg', 'Written on the back, for after midnight (English or Arabic)', "wherever 2027 goes, I'm in the seat next to you.", 1, 'full', 'area'],
-  ['sign', 'Signature on the back', ''], ['wel', 'First line on the back', 'welcome to 2027, {to}'], ['near', 'Seat line', 'next to 12A, {from}'], ['seat', 'Seat', '12B'], ['dep', 'Departure time', '11:59 PM'], ['air', 'Airline', '{from} air'], ['way', 'One way line', 'one way, no refunds'], ['trip', 'Top of the stub', '2026 to 2027'],
-  ['cl', 'Under the countdown', 'until boarding, {to}'], ['early', 'If they tear it early', "it's still 2026. sit down."], ['reply', 'Reply button', 'Send {from} a ticket back'],
-  ['y1', 'Old year', '2026'], ['y2', 'New year', '2027'], ['lto', 'Label: passenger', 'passenger'], ['lfrom', 'Label: flying with', 'flying with'], ['lseat', 'Label: seat', 'your seat'], ['ldep', 'Label: departs', 'departs'], ['lstay', 'Label: staying', 'staying in 2026'],
-];
-const DEF = Object.fromEntries(F.map(f => [f[0], f[2]]));
-const MINE = {};
-let D = { ...DEF, ...MINE }, mode = 'edit', ran = false, busy = false;
-const fill = t => String(t).replaceAll('{to}', D.to).replaceAll('{from}', D.from);
-const val = k => k === 'sign' ? (D.sign || D.from) : fill(D[k]);
-
-/* pack and unpack */
-const b64 = u => btoa(String.fromCharCode(...u)).replace(/=+$/, '').replace(/\+/g, '-a').replace(/\//g, '-b');
-const unb = s => Uint8Array.from(atob(s.replace(/-a/g, '+').replace(/-b/g, '/')), c => c.charCodeAt(0));
-function pack(d) { const o = {}; for (const k in DEF) if (['to', 'from', 'stay', 'msg'].includes(k) || d[k] !== DEF[k]) o[k] = d[k]; return 'A' + b64(pako.deflateRaw(new TextEncoder().encode(JSON.stringify(o)), { level: 9 })); }
-function unpack(s) { try { if (s[0] !== 'A') return null; const o = JSON.parse(new TextDecoder().decode(pako.inflateRaw(unb(s.slice(1))))), r = { ...DEF }; for (const k in DEF) if (typeof o[k] === 'string') r[k] = o[k].slice(0, 700); return r; } catch { return null; } }
-function findCode(t) { t = t.replace(/^[ \t]*(>[ \t]*)+/gm, '').replace(/[\s\u200e\u200f\u202a-\u202e]+/g, ''); const m = t.match(/TKT:([\w-]+?):END/) || t.match(/#t([\w-]+)/); return m && unpack(m[1]); }
+const D = { to: 'Omar', from: 'Maii', stay: 'missing you on calls', wel: 'welcome to 2027, Maii', sign: 'Omar', near: 'next to 12A, Maii', seat: '12B', dep: '11:59 PM', air: 'Omar air', way: 'one way, no refunds', trip: '2026 to 2027', cl: 'until boarding', early: "it's still 2026. sit down.", y1: '2026', y2: '2027', lto: 'passenger', lfrom: 'flying with', lseat: 'your seat', ldep: 'departs', lstay: 'staying in 2026', msg: '' };
+const NOTE = '2YXZh9mF2Kcg2KPZiiDYrdin2KzYqSDZh9iq2K3YtdmEINmB2YogMjAyN9iMINij2YbYpyDZh9mD2YjZhiDYr9in2YrZhdinINmB2Yog2KfZhNmD2LHYs9mKINin2YTZhNmKINis2YbYqNmD';
+let ran = false, busy = false;
+const val = k => D[k];
 
 /* draw text into the ticket */
 const chars = (t, max) => Math.min(1, max / Math.max(1, [...t].length));
@@ -214,7 +171,7 @@ function paint() {
   $$('#tk [data-k]').forEach(e => { const k = e.dataset.k; e.textContent = val(k); if (['to', 'from'].includes(k)) e.style.fontSize = (e.closest('#stub') ? 1.7 : 2.2) * Math.max(.5, chars(val(k), 9)) + 'em'; if (k === 'stay') e.style.fontSize = (tall ? 1.55 : 1.38) * Math.max(.6, chars(val(k), 21)) + 'em'; });
   fit(); bars();
 }
-function fit() { const m = $('#msg'); let s = /[\u0600-\u06ff]/.test(m.textContent) ? 2.5 : 3; m.style.lineHeight = s < 3 ? 1.62 : 1.4; do { m.style.fontSize = s + 'em'; s -= .1; } while (s > .8 && m.scrollHeight > m.clientHeight + 2); }
+function fit() { const m = $('#msg'); if (D.msg) m.insertAdjacentHTML('beforeend', '\u2060<svg class="hrt" viewBox="0 0 100 94" role="img" aria-label="قلب"><path fill="#b3261e" d="M49 90C40 78 9 58 5 33 2 13 17 3 30 6c10 2 17 10 20 20C54 12 65 3 78 6c15 4 20 18 16 33C87 61 60 76 49 90Z"/><path fill="none" stroke="#7f1512" stroke-width="4" stroke-linecap="round" opacity=".55" d="M50 88C42 77 12 57 7 33 4 15 18 5 30 8c9 2 16 9 19 18 4-13 16-21 28-18 14 4 19 17 15 31"/><path fill="none" stroke="#e58a7e" stroke-width="5" stroke-linecap="round" opacity=".6" d="M19 24c1-5 5-8 10-8"/></svg>'); let s = /[\u0600-\u06ff]/.test(m.textContent) ? 2.5 : 3; m.style.lineHeight = s < 3 ? 1.62 : 1.4; do { m.style.fontSize = s + 'em'; s -= .1; } while (s > .8 && m.scrollHeight > m.clientHeight + 2); }
 function bars() { const c = $('#bar'), w = c.width = c.clientWidth * 2, h = c.height = c.clientHeight * 2, x = c.getContext('2d'); if (!w) return; let a = 7; for (const ch of D.to + D.from) a = (a * 31 + ch.charCodeAt(0)) >>> 0; const r = () => ((a = Math.imul(a ^ a >>> 15, 1 | a) + 0x6D2B79F5 | 0) >>> 0) / 4294967296, u = w / 118; x.fillStyle = '#17252b'; for (let i = 0; i < w - u * 3;) { const b = (1 + (r() * 3 | 0)) * u; x.fillRect(i, 0, b, h); i += b + (1 + (r() * 2.4 | 0)) * u; } x.globalCompositeOperation = 'destination-out'; for (let i = 0; i < 500; i++) { x.globalAlpha = Math.random() * .35; x.fillRect(Math.random() * w, Math.random() * h, 2, 2); } }
 
 /* paper stock */
@@ -317,11 +274,11 @@ let tug = null, pull = 0, vel = 0, tt = 0;
 const setPull = a => { pull = a; stub.style.transform = tall ? `translateY(${a * .28}px) rotate(${a * .32}deg)` : `translateX(${a * .28}px) rotate(${a * .42}deg)`; };
 function spring() { cancelAnimationFrame(tt); const f = () => { vel += -pull * .22; vel *= .76; setPull(pull + vel); if (Math.abs(pull) + Math.abs(vel) > .04) tt = requestAnimationFrame(f); else setPull(0); }; f(); }
 function hint(t, ms = 3600) { const h = $('#hint'); h.textContent = t; h.classList.add('on'); clearTimeout(hint.t); if (ms) hint.t = setTimeout(() => h.classList.remove('on'), ms); }
-stub.addEventListener('pointerdown', e => { if (ran || busy || mode === 'edit') return; tug = { x: e.clientX, y: e.clientY }; stub.setPointerCapture(e.pointerId); cancelAnimationFrame(tt); setPull(9); });
-stub.addEventListener('pointermove', e => { if (!tug) return; const d = tall ? e.clientY - tug.y : e.clientX - tug.x; setPull(9 + 9 * Math.tanh(Math.max(-20, d) / 70)); });
+$('#hold').addEventListener('pointerdown', e => { const q = stub.getBoundingClientRect(); if (ran || busy || e.clientX < q.left || e.clientX > q.right || e.clientY < q.top || e.clientY > q.bottom) return; tug = { x: e.clientX, y: e.clientY }; cancelAnimationFrame(tt); setPull(9); });
+addEventListener('pointermove', e => { if (!tug) return; const d = tall ? e.clientY - tug.y : e.clientX - tug.x; setPull(9 + 9 * Math.tanh(Math.max(-20, d) / 70)); });
 const letgo = () => { if (!tug) return; tug = null; if (landed()) start(); else { hint(val('early')); S.ding(); spring(); } };
-stub.addEventListener('pointerup', letgo); stub.addEventListener('pointercancel', () => { tug = null; spring(); });
-stub.addEventListener('keydown', e => { if ((e.key === 'Enter' || e.key === ' ') && mode !== 'edit' && !ran && !busy) { e.preventDefault(); audio(); if (landed()) start(); else { setPull(12); hint(val('early')); S.ding(); spring(); } } });
+addEventListener('pointerup', letgo); addEventListener('pointercancel', () => { if (tug) { tug = null; spring(); } });
+stub.addEventListener('keydown', e => { if ((e.key === 'Enter' || e.key === ' ') && !ran && !busy) { e.preventDefault(); audio(); if (landed()) start(); else { setPull(12); hint(val('early')); S.ding(); spring(); } } });
 
 function tear() {
   return new Promise(done => {
@@ -337,60 +294,36 @@ function tear() {
 }
 
 /* clock */
-const target = new Date(2027, 0, 1).getTime(), landed = () => Date.now() >= target;
+const target = Date.UTC(2026, 11, 31, 22), landed = () => Date.now() >= target;
 let armed = false;
 function clock() {
   if (ran || busy) return; const left = target - Date.now(), c = $('#count');
-  if (mode === 'edit' || mode === 'code') { c.textContent = ''; $('#cl').textContent = ''; return; }
-  if (left <= 0) { if (armed && mode === 'recv' && left > -4000) { armed = false; start(true); return; } c.textContent = val('y2'); $('#cl').textContent = 'we landed. tear the stub.'; return; }
-  armed = true; if (left <= 3400 && mode === 'recv') { start(false, left); return; }
+  if (left <= 0) { if (armed && left > -4000) { armed = false; start(true); return; } c.textContent = val('y2'); $('#cl').textContent = 'we landed. tear the stub.'; return; }
+  armed = true; if (left <= 3400) { start(false, left); return; }
   const s = Math.ceil(left / 1000); c.textContent = `${ar(Math.floor(s / 3600))}:${two(Math.floor(s / 60) % 60)}:${two(s % 60)}`; $('#cl').textContent = val('cl');
 }
 setInterval(clock, 200);
 
 /* the midnight moment */
 async function start(late, left) {
-  if (busy || ran) return; busy = true; $('#acts').innerHTML = ''; $('#share').hidden = true; $('#hint').classList.remove('on'); scrollTo({ top: 0, behavior: 'smooth' });
-  const c = $('#count'); $('#cl').textContent = '';
+  if (busy || ran) return; busy = true; $('#acts').innerHTML = ''; $('#hint').classList.remove('on'); scrollTo({ top: 0, behavior: 'smooth' });
+  D.msg = new TextDecoder().decode(Uint8Array.from(atob(NOTE), c => c.charCodeAt(0))); paint(); const c = $('#count'); $('#cl').textContent = '';
   if (!late) { if (left) await wait(Math.max(0, left - 3000)); for (const n of [3, 2, 1]) { c.className = ''; void c.offsetWidth; c.textContent = ar(n); c.className = 'big'; S.tick(); await wait(1000); } }
   c.className = ''; c.textContent = ''; document.body.classList.add('day'); lights(); await wait(260); await tear(); await wait(950);
   S.flip(); $('#flip').style.transform = 'rotateY(180deg)'; if (!tall) { const h = $('#hold'); h.style.transition = 'transform 1.2s cubic-bezier(.5,0,.2,1)'; h.style.transform = `translateX(${5.7 * em}px)`; } else { const h = $('#hold'); h.style.transition = 'transform 1.2s cubic-bezier(.5,0,.2,1)'; h.style.transform = `translateY(${2.6 * em}px)`; }
   await wait(2600); busy = false; ran = true; ends();
 }
 const btn = (t, f, q) => { const b = document.createElement('button'); b.className = 'b' + (q ? ' q' : ''); b.textContent = t; b.onclick = f; $('#acts').append(b); return b; };
-function ends() { $('#acts').innerHTML = ''; if (mode === 'recv') { btn(val('reply'), () => { const t = D.to; D = { ...DEF, to: D.from, from: t }; try { history.replaceState(null, '', location.pathname); } catch {} rewind(); go('edit'); }); btn('Watch it again', () => { rewind(); start(); }, 1); } else { btn('Watch it again', () => { rewind(); start(); }, 1); btn('Back to editing', () => { rewind(); go('edit'); }); } }
+function ends() { $('#acts').innerHTML = ''; btn('Watch it again', () => { rewind(); start(); }, 1); }
 function rewind() { ran = busy = false; on = false; g2.setTransform(1, 0, 0, 1, 0, 0); g2.clearRect(0, 0, fx.width, fx.height); pt = []; document.body.classList.remove('day', 'torn'); stub.style.visibility = ''; stub.style.transform = ''; pull = vel = 0; $('#flip').style.transform = ''; $('#hold').style.transform = ''; $('#acts').innerHTML = ''; $('#count').className = ''; }
 
 /* ticket slides out of the printer in small pushes */
 function printOut() { if (calm) return Promise.resolve(); return new Promise(r => { const h = $('#hold'), t = $('#tk'), H = h.offsetHeight + 30, t0 = performance.now(); h.classList.add('print'); S.print(); const n = 11, f = x => { const p = Math.min(1, (x - t0) / 1500), k = p * n, i = Math.floor(k), e = k - i, q = Math.min(1, (i + Math.min(1, e * 1.9)) / n); t.style.transform = `translateY(${-(1 - q) * H}px)`; if (p < 1) requestAnimationFrame(f); else { t.style.transform = ''; h.classList.remove('print'); r(); } }; f(t0); }); }
 
-/* links and codes */
-const inClaude = /claude/i.test(location.hostname) || (() => { try { return self !== top; } catch { return true; } })(), PAGE = '';
-function shareText() { const p = pack(D), base = inClaude ? PAGE : location.href.split('#')[0].replace(/index\.html$/, ''); if (base) { const l = base + '#t' + p; return { l, m: `${D.to}, I got you a one-way ticket to 2027. Open it before midnight:\n${l}` }; } return { l: `TKT:${p}:END`, m: `${D.to}, I got you a one-way ticket to 2027. Open the page, press "I have a code" and paste this whole message:\n\nTKT:${p}:END` }; }
-async function copy(id, t) { const e = $(id); let y = false; try { await navigator.clipboard.writeText(e.value); y = true; } catch { e.focus(); e.select(); try { y = document.execCommand('copy'); } catch {} } $('#cpd').textContent = y ? t : 'Copying is blocked here. The text is selected, copy it by hand.'; }
-$('#cpm').onclick = () => copy('#ms', 'Message copied. Send it.'); $('#cpl').onclick = () => copy('#lk', 'Link copied.');
-
-/* editing */
-const saveDraft = () => { try { localStorage.tkEn = JSON.stringify(D); } catch {} };
-function field([k, l, d, main, cls, kind]) { const L = document.createElement('label'); if (cls) L.className = cls; L.textContent = l; const i = document.createElement(kind ? 'textarea' : 'input'); i.id = 'f-' + k; i.maxLength = kind ? 600 : 60; i.dir = 'auto'; i.addEventListener('input', () => { D[k] = i.value; paint(); saveDraft(); if (k === 'from' && !D.sign) $('#f-sign').value = ''; }); L.append(i); $(main ? '#f1' : '#f2').append(L); }
-F.forEach(field); const load = () => F.forEach(([k]) => { $('#f-' + k).value = D[k]; if (k === 'sign') $('#f-sign').placeholder = 'empty = your name'; });
-$('#tk').addEventListener('click', e => { if (mode !== 'edit') return; const k = e.target.closest('[data-k]')?.dataset.k; if (!k) return; const i = $('#f-' + k), d = i.closest('details'); if (d) d.open = true; i.focus({ preventScroll: true }); i.scrollIntoView({ block: 'center', behavior: 'smooth' }); });
-$('#reset').onclick = () => { D = { ...DEF, ...MINE }; load(); paint(); saveDraft(); };
-$('#print').onclick = () => { audio(); setTimeout(() => go('sent'), 30); };
-$('#cgo').onclick = () => { const d = findCode($('#cin').value); if (d) { D = d; go('recv'); } else $('#cer').textContent = 'No code found in that message. Copy all of it and paste again.'; };
-$('#cno').onclick = () => go('edit');
-
-async function go(m) {
-  mode = m; $('#edit').hidden = m !== 'edit'; $('#share').hidden = true; $('#code').hidden = m !== 'code'; $('#hold').hidden = m === 'code'; $('#top').style.height = m === 'edit' ? (innerWidth < 720 ? '58px' : '34px') : ''; $('#acts').innerHTML = ''; $('#hint').classList.remove('on'); document.body.classList.toggle('tap', m === 'edit'); scrollTo(0, 0); size(); load(); clock();
-  if (m === 'edit') { hint('tap any word on the ticket to change it', 0); if (inClaude) btn('I have a code', () => go('code'), 1); }
-  if (m === 'sent') { await printOut(); if (mode !== 'sent') return; btn('See what happens at midnight', () => { audio(); start(); }); btn('Edit', () => go('edit'), 1); const s = shareText(); $('#lk').value = s.l; $('#ms').value = s.m; $('#cpd').textContent = ''; $('#share').hidden = false; }
-  if (m === 'recv') printOut();
-}
+async function open() { document.body.classList.remove('tap'); scrollTo(0, 0); size(); clock(); printOut(); }
 let rz = 0, lw = 0; addEventListener('resize', () => { clearTimeout(rz); rz = setTimeout(() => { if (Math.abs(innerWidth - lw) > 2 || innerWidth > 720) { lw = innerWidth; size(); } }, 120); });
 lw = innerWidth;
-const fromLink = () => { const h = location.hash.match(/^#t([\w-]+)$/); return h && unpack(h[1]); };
-addEventListener('hashchange', () => { const d = fromLink(); if (d) { D = d; rewind(); go('recv'); } });
-(document.fonts ? Promise.all(['500 16px Cond', '700 16px Cond', '700 16px Bar', '16px Hand', '700 16px Plex', '700 16px Ruqaa'].map(f => document.fonts.load(f, 'مa')).map(p => p.catch(() => {}))) : Promise.resolve()).then(() => { const d = fromLink(); if (d) { D = d; go('recv'); } else { try { D = { ...DEF, ...MINE, ...(localStorage.tkEn ? JSON.parse(localStorage.tkEn) : (o => Object.fromEntries(['to', 'from', 'stay', 'msg'].filter(k => typeof o[k] === 'string').map(k => [k, o[k]])))(JSON.parse(localStorage.tkDraft || '{}'))) }; } catch {} go('edit'); } });
+(document.fonts ? Promise.all(['500 16px Cond', '700 16px Cond', '700 16px Bar', '16px Hand', '700 16px Plex', '16px Ruqaa'].map(f => document.fonts.load(f, 'مa')).map(p => p.catch(() => {}))) : Promise.resolve()).then(open);
 }
 </script>
 </body>
